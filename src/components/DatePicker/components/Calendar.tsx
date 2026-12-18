@@ -56,7 +56,7 @@ export const Calendar: FC<CalendarProps> = ({
     <div className="p-4 w-max">
       <div className="flex items-center text-grayscale-500 mb-2">
         {!isRange && (
-          <button onClick={handlePreviousMonth}>
+          <button type="button" aria-label="Previous month" onClick={handlePreviousMonth}>
             <ChevronLeftIcon className="w-4 h-4 stroke stroke-grayscale-300" />
           </button>
         )}
@@ -72,7 +72,7 @@ export const Calendar: FC<CalendarProps> = ({
           />
         </div>
         {!isRange && (
-          <button onClick={handleNextMonth}>
+          <button type="button" aria-label="Next month" onClick={handleNextMonth}>
             <ChevronRightIcon className="w-4 h-4 stroke stroke-grayscale-300" />
           </button>
         )}
