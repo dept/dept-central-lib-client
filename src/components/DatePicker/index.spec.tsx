@@ -125,4 +125,16 @@ describe('Test DatePicker component', () => {
     const hintElements = screen.queryAllByText(/This is a hint for the date picker/i);
     expect(hintElements).toHaveLength(0);
   });
+  it('does not submit the surrounding form when navigating months', () => {
+    const onSubmit = jest.fn((event: React.FormEvent) => event.preventDefault())
+    render(
+      <form onSubmit={onSubmit}>
+        <DatePicker />
+      </form>
+    )
+    fireEvent.click(screen.getByRole('textbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Next month' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Previous month' }))
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
 })
